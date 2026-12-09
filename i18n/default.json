@@ -51,5 +51,8 @@
   "HeirloomTomatoBisque.name": "Heirloom Tomato Bisque",
   "HeirloomTomatoBisque.description": "Paste tomatoes simmered down until thick and velvety, then finished with milk. Warm, rich, and deeply red.",
   "Ingredient.PasteHeirloomTomato": "Paste Heirloom Tomato (any)",
-  "Ingredient.AnyMilk": "Milk (any)"
+  "Ingredient.AnyMilk": "Milk (any)",
+  "HeirloomTomatoShakshuka.name": "Heirloom Tomato Shakshuka",
+  "HeirloomTomatoShakshuka.description": "Eggs gently cooked in a thick, spicy sauce of paste tomatoes and hot pepper. Best eaten straight from the skillet.",
+  "Ingredient.AnyEgg": "Egg (any)"
 }

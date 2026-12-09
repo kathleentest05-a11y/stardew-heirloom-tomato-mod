@@ -711,9 +711,12 @@ Requirements:
     vanilla tomatoes are refused; sprite and description acceptable;
     sells for 250g.
 
-### 7.7 Cooking: Heirloom Tomato Shakshuka (tentative second paste dish)
+### 7.7 Cooking: Heirloom Tomato Shakshuka (second paste dish)
 
-Status: **tentative candidate** (author, 2026-11-21), recorded as part
+Status: **committed** (author, 2026-11-22: sender Jodi, chosen over
+Gus because Gus already sends Caprese and Bisque; settlement recorded
+in the implementation record at the end of this section). Originally a
+**tentative candidate** (author, 2026-11-21), recorded as part
 of the lean menu decision in §7.3: two fresh dishes (Caprese incl.
 Green Zebra, Cherry Salad) balanced by two cooked paste dishes
 (Bisque, this). It becomes a committed dish only when (a) the shared
@@ -762,6 +765,35 @@ Candidate spec (to be settled before commitment):
   already Loved on both salads (audit Part I point 4). Whoever is
   chosen, verify the Loved pair, three ordinary Likers, and the
   expected cooked-dish Dislikers Krobus, Leo, and Willy.
+- **Settlement and implementation record (2026-11-22, in-game test
+  pending):**
+  - *Unlock:* **Jodi at 3+ hearts** (author decision 2026-11-22), via
+    the vanilla `f Jodi 3` recipe mail, keeping the early-unlock working
+    assumption so paste has a use before Gus 7♥. Jodi already sends
+    vanilla friendship recipes, so `JodiCooking` mail is expected to
+    exist; confirm in-game (Harvey's did not, §7.5).
+  - *Loved recipients (for the gift-taste pass):* **Jodi and Shane**,
+    the two evidence-based candidates above. Not Leah, not Gus.
+  - *Mechanism:* same as §§7.3/7.5/7.6: SpaceCore `ContextTag` on
+    `heirloom_tomato_paste`, Amount 2, plus "any egg" as a `ContextTag`
+    on the 1.6 built-in `category_egg` tag (the same item set as the
+    vanilla `-5` egg-category ingredient), plus Hot Pepper `(O)260` as a
+    plain item. The vanilla `Data/CookingRecipes` entry (San Marzano ×2
+    + `-5` + Hot Pepper) carries unlock, name, and listing.
+  - *Numbers:* sell **220g**; Edibility 70 (**175 energy**); no buff.
+    Inputs: 2× San Marzano (70) + Egg (50) + Hot Pepper (40) = 230g, up
+    to 2× Amish Paste (105) + Egg + Hot Pepper = 300g. Sells just below
+    its cheapest inputs, as the other dishes do, and below Bisque
+    (250g / 200 energy) because it unlocks earlier.
+  - *Name check:* no display-name collision in the author's installed
+    mods (including the Cornucopia family) as of 2026-11-22.
+  - *Sprite:* object index 21, a top-down cast-iron skillet with a
+    handle, red sauce, and two eggs; a different silhouette from the
+    plate and both bowls.
+  - *To test:* Jodi's letter arrives and teaches it; one cookbook entry;
+    San Marzano ×2, Amish Paste ×2, and mixed all cook it; white, brown,
+    large, and duck eggs qualify; beefsteak, cherry, and vanilla
+    tomatoes are refused; Hot Pepper is required; sells for 220g.
 
 ## 8. Balance acceptance check
 
@@ -811,7 +843,7 @@ Gift tastes (§7.2: final price vs 100g, fruit type, Loved by which of
   Leah / Maru / Demetrius / Gus — expected: none below 100g):
 Recipe eligibility (sourced fruit type §4.1): beefsteak/slicing (incl.
   saladette slicer) → Caprese (§7.3), cherry → Cherry Salad (§7.5),
-  paste → Tomato Bisque (§7.6) + tentative Shakshuka (§7.7):
+  paste → Tomato Bisque (§7.6) + Shakshuka (§7.7):
 Sprite / crop-texture notes (distinguishing traits, §7):
 ```
 
@@ -834,7 +866,7 @@ Sprite / crop-texture notes (distinguishing traits, §7):
 | Sungold | First §3.4 selective-hybrid candidate — in under its own name if the full legal gate passes; labelled modern F1, never heirloom (§3.4, §7.5) |
 | Hybrids in general | Selective only: benchmark-unique, legally clean, one per fruit type, individually approved (§3.4) |
 | Paste dish | Heirloom Tomato Bisque after variety list: paste heirloom ×2 + Milk; Gus 7-heart mail; Loved by Gus + Jodi. Robin reservation withdrawn per gift audit (§7.6) |
-| Second paste dish (tentative) | Heirloom Tomato Shakshuka candidate (author, 2026-11-21, lean menu): any paste ×2 + Egg (any) + Hot Pepper, no Wheat Flour/new crop; hearty earlier cooked counterpart to Bisque so the menu is 2 fresh + 2 cooked. Tentative only — committed only after the §7.7 spec gate (prototype + settled unlock/gifts/numbers) |
+| Second paste dish | Heirloom Tomato Shakshuka (author, 2026-11-21, lean menu; committed 2026-11-22): any paste ×2 + Egg (any) + Hot Pepper, no Wheat Flour/new crop; hearty earlier cooked counterpart to Bisque so the menu is 2 fresh + 2 cooked. Jodi 3-heart mail (not Gus, who already sends two); Loved by Jodi + Shane; 220g / 175 energy (§7.7) |
 
 ## 11. Open questions
 
@@ -846,9 +878,6 @@ Sprite / crop-texture notes (distinguishing traits, §7):
   100g gift row); and the project-wide §3.1 utility-patent decision
   (search, or record why existing evidence suffices). (Green Zebra's
   recipe category is decided: Caprese via beefsteak/slicing, §7.3.)
-- Tentative §7.7 Shakshuka settlement: exact unlock sender/hearts,
-  Loved recipients, and energy/price within its working bands, to be
-  recorded in §7.7 before it counts as a committed dish.
 - Determinate modelling (§4.3): not a v1 question — all eight locked
   varieties are indeterminate, so the determinate model stays untested
   unless a future post-v1 addition (e.g. Roma) is approved.

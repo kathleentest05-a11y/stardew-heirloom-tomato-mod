@@ -1,7 +1,7 @@
 {
   "Changes": [
     {
-      "LogName": "Heirloom tomato dish objects (Caprese, Cherry Salad, Bisque)",
+      "LogName": "Heirloom tomato dish objects (Caprese, Cherry Salad, Bisque, Shakshuka)",
       "Action": "EditData",
       "Target": "Data/Objects",
       "Entries": {
@@ -37,17 +37,29 @@
           "Texture": "Mods/{{ModId}}/Objects",
           "SpriteIndex": 20,
           "Edibility": 80
+        },
+        "{{ModId}}_HeirloomTomatoShakshuka": {
+          "Name": "Heirloom Tomato Shakshuka",
+          "DisplayName": "{{i18n: HeirloomTomatoShakshuka.name}}",
+          "Description": "{{i18n: HeirloomTomatoShakshuka.description}}",
+          "Type": "Cooking",
+          "Category": -7,
+          "Price": 220,
+          "Texture": "Mods/{{ModId}}/Objects",
+          "SpriteIndex": 21,
+          "Edibility": 70
         }
       }
     },
     {
-      "LogName": "Heirloom tomato cooking recipes (Caprese: Gus 3 hearts; Cherry Salad: Harvey 3 hearts; Bisque: Gus 7 hearts; ingredients overridden by SpaceCore below)",
+      "LogName": "Heirloom tomato cooking recipes (Caprese: Gus 3 hearts; Cherry Salad: Harvey 3 hearts; Bisque: Gus 7 hearts; Shakshuka: Jodi 3 hearts; ingredients overridden by SpaceCore below)",
       "Action": "EditData",
       "Target": "Data/CookingRecipes",
       "Entries": {
         "{{ModId}}_HeirloomCaprese": "424 1 {{BasilItemId}} 1 419 1 {{ModId}}_MortgageLifterTomato 1/1 1/{{ModId}}_HeirloomCaprese/f Gus 3/{{i18n: HeirloomCaprese.name}}",
         "{{ModId}}_HeirloomCherrySalad": "247 1 419 1 250 1 {{ModId}}_PeacevineTomato 2/1 1/{{ModId}}_HeirloomCherrySalad/f Harvey 3/{{i18n: HeirloomCherrySalad.name}}",
-        "{{ModId}}_HeirloomTomatoBisque": "{{ModId}}_SanMarzanoTomato 2 184 1/1 1/{{ModId}}_HeirloomTomatoBisque/f Gus 7/{{i18n: HeirloomTomatoBisque.name}}"
+        "{{ModId}}_HeirloomTomatoBisque": "{{ModId}}_SanMarzanoTomato 2 184 1/1 1/{{ModId}}_HeirloomTomatoBisque/f Gus 7/{{i18n: HeirloomTomatoBisque.name}}",
+        "{{ModId}}_HeirloomTomatoShakshuka": "{{ModId}}_SanMarzanoTomato 2 -5 1 260 1/1 1/{{ModId}}_HeirloomTomatoShakshuka/f Jodi 3/{{i18n: HeirloomTomatoShakshuka.name}}"
       }
     },
     {
@@ -59,7 +71,7 @@
       }
     },
     {
-      "LogName": "Heirloom tomato recipe ingredients via SpaceCore context tags (slicer for Caprese, cherry for Cherry Salad, paste + any milk for Bisque)",
+      "LogName": "Heirloom tomato recipe ingredients via SpaceCore context tags (slicer for Caprese, cherry for Cherry Salad, paste + any milk for Bisque, paste + any egg for Shakshuka)",
       "Action": "EditData",
       "Target": "spacechase0.SpaceCore/CookingRecipeOverrides",
       "Entries": {
@@ -160,6 +172,43 @@
                 "Width": 16,
                 "Height": 16
               }
+            }
+          ]
+        },
+        "{{ModId}}_HeirloomTomatoShakshuka": {
+          "ProductQualifiedId": "(O){{ModId}}_HeirloomTomatoShakshuka",
+          "ProductAmount": 1,
+          "Ingredients": [
+            {
+              "Type": "ContextTag",
+              "Value": "heirloom_tomato_paste",
+              "Amount": 2,
+              "OverrideText": "{{i18n: Ingredient.PasteHeirloomTomato}}",
+              "OverrideTexturePath": "Mods/{{ModId}}/Objects",
+              "OverrideTextureRect": {
+                "X": 0,
+                "Y": 0,
+                "Width": 16,
+                "Height": 16
+              }
+            },
+            {
+              "Type": "ContextTag",
+              "Value": "category_egg",
+              "Amount": 1,
+              "OverrideText": "{{i18n: Ingredient.AnyEgg}}",
+              "OverrideTexturePath": "Maps/springobjects",
+              "OverrideTextureRect": {
+                "X": 128,
+                "Y": 112,
+                "Width": 16,
+                "Height": 16
+              }
+            },
+            {
+              "Type": "Item",
+              "Value": "(O)260",
+              "Amount": 1
             }
           ]
         }
